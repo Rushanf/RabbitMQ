@@ -1,0 +1,31 @@
+=======Done:==============================
+
+
+A user will initiate a support request.
+An API endpoint will be available that creates and queues a chat session
+Once a chat session is created, it is put in an FIFO queue and monitored.
+Once the session queue is full, unless it's during office hours and an overflow is available. The chat is refused.
+Same rules applies for overflow; once full, the chat is refused.
+
+chat window receives OK when session added to the queue.
+
+Once a chat request enters the queue a service will pick and assign the chat to the next available agent. The following rules
+applies:
+Agents are on a 3 shift basis 8hrs each.
+When a shift is over, the agent must finish his current chats, but will not be assigned new chats.
+Capacity is the number of agents available, multiplied by their seniority and rounded down.
+The maximum queue length allowed is the capacity of the team multiplied by 1.5
+Once the maximum queue is reached and if during office hours, an over flow team kicks in. This adds extra people who are
+not normally their job to work as such. All persons assigned to overflow team are considered with the efficiency of a
+junior.
+
+Assigning Chats:
+Chats are assigned in a round robin fashion, preferring to assign the junior first, then mid, then senior etc.
+This ensures that the higher seniority are more available to assist the lower
+
+
+=======Not Done:==============================
+
+
+Once the chat window receives OK as a response it will start polling every 1s
+A monitor will watch the queue and mark a session inactive once it has not received 3 poll requests.
